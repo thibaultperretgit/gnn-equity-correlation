@@ -1,0 +1,76 @@
+{
+  "generated_at_utc": "2026-11-30T18:56:35.535280+00:00",
+  "python": "3.12.3",
+  "torch": "2.15.0",
+  "numpy": "2.4.3",
+  "networkx": "3.6.1",
+  "n_train": 300,
+  "n_validation": 80,
+  "n_test": 200,
+  "n_nodes": 20,
+  "k": 2,
+  "degree": 3,
+  "data_seed": 2000,
+  "test_seed": 9000,
+  "initialization_seeds": [
+    42,
+    142,
+    242
+  ],
+  "partition_seeds": [
+    3000,
+    4000,
+    5000
+  ],
+  "partition_test_seeds": [
+    13000,
+    14000,
+    15000
+  ],
+  "permutation_seeds": [
+    700,
+    701,
+    702,
+    703,
+    704
+  ],
+  "widths": [
+    32,
+    128,
+    256
+  ],
+  "hidden_layers": [
+    1,
+    2
+  ],
+  "selected_width": 256,
+  "selected_layers": 1,
+  "gnn_hidden": 32,
+  "gnn_depth": 3,
+  "epochs": 120,
+  "batch_size": 32,
+  "learning_rate": 0.003,
+  "optimizer": "Adam",
+  "loss": "BCEWithLogitsLoss",
+  "threshold": 0.5,
+  "selection": "max validation balanced accuracy, then min validation loss",
+  "transfer_sizes": [
+    10,
+    20,
+    40,
+    80
+  ],
+  "tree_transfer": true,
+  "long_sizes": [
+    40,
+    80,
+    160
+  ],
+  "n_structured": 100,
+  "structured_seed_rule": "21000 + family_offset * 1000 + n",
+  "transfer_seed_rule": "9000 + n (ER); 10000 + n (tree); n=20 ER uses original test",
+  "training_augmentation": "permutation per graph and batch, except memory and no-augmentation control",
+  "memory_epochs": 1000,
+  "memory_graphs": 10,
+  "memory_seed": 42
+}

@@ -1,0 +1,773 @@
+[
+  {
+    "filename": "mlp-data-2000-seed-42.pt",
+    "architecture": {
+      "type": "MLP",
+      "n": 20,
+      "width": 256,
+      "hidden_layers": 1
+    },
+    "metadata": {
+      "data_seed": 2000,
+      "validation_seed": 2001,
+      "test_seed": 9000,
+      "seed": 42,
+      "selected_epoch": 38,
+      "augmentation": true,
+      "k": 2,
+      "n_train_nodes": 20,
+      "n_train": 300,
+      "n_validation": 80,
+      "degree": 3,
+      "family": "erdos-renyi",
+      "epochs_max": 120,
+      "batch_size": 32,
+      "learning_rate": 0.003,
+      "selection": "max validation balanced accuracy, then min validation loss",
+      "torch_version": "2.15.0",
+      "threshold": 0.5
+    }
+  },
+  {
+    "filename": "gnn-data-2000-seed-42.pt",
+    "architecture": {
+      "type": "GNN",
+      "hidden": 32,
+      "depth": 3
+    },
+    "metadata": {
+      "data_seed": 2000,
+      "validation_seed": 2001,
+      "test_seed": 9000,
+      "seed": 42,
+      "selected_epoch": 120,
+      "augmentation": true,
+      "k": 2,
+      "n_train_nodes": 20,
+      "n_train": 300,
+      "n_validation": 80,
+      "degree": 3,
+      "family": "erdos-renyi",
+      "epochs_max": 120,
+      "batch_size": 32,
+      "learning_rate": 0.003,
+      "selection": "max validation balanced accuracy, then min validation loss",
+      "torch_version": "2.15.0",
+      "threshold": 0.5
+    }
+  },
+  {
+    "filename": "mlp-no-permutation-data-2000-seed-42.pt",
+    "architecture": {
+      "type": "MLP",
+      "n": 20,
+      "width": 256,
+      "hidden_layers": 1
+    },
+    "metadata": {
+      "data_seed": 2000,
+      "validation_seed": 2001,
+      "test_seed": 9000,
+      "seed": 42,
+      "selected_epoch": 8,
+      "augmentation": false,
+      "k": 2,
+      "n_train_nodes": 20,
+      "n_train": 300,
+      "n_validation": 80,
+      "degree": 3,
+      "family": "erdos-renyi",
+      "epochs_max": 120,
+      "batch_size": 32,
+      "learning_rate": 0.003,
+      "selection": "max validation balanced accuracy, then min validation loss",
+      "torch_version": "2.15.0",
+      "threshold": 0.5
+    }
+  },
+  {
+    "filename": "mlp-data-2000-seed-142.pt",
+    "architecture": {
+      "type": "MLP",
+      "n": 20,
+      "width": 256,
+      "hidden_layers": 1
+    },
+    "metadata": {
+      "data_seed": 2000,
+      "validation_seed": 2001,
+      "test_seed": 9000,
+      "seed": 142,
+      "selected_epoch": 116,
+      "augmentation": true,
+      "k": 2,
+      "n_train_nodes": 20,
+      "n_train": 300,
+      "n_validation": 80,
+      "degree": 3,
+      "family": "erdos-renyi",
+      "epochs_max": 120,
+      "batch_size": 32,
+      "learning_rate": 0.003,
+      "selection": "max validation balanced accuracy, then min validation loss",
+      "torch_version": "2.15.0",
+      "threshold": 0.5
+    }
+  },
+  {
+    "filename": "gnn-data-2000-seed-142.pt",
+    "architecture": {
+      "type": "GNN",
+      "hidden": 32,
+      "depth": 3
+    },
+    "metadata": {
+      "data_seed": 2000,
+      "validation_seed": 2001,
+      "test_seed": 9000,
+      "seed": 142,
+      "selected_epoch": 120,
+      "augmentation": true,
+      "k": 2,
+      "n_train_nodes": 20,
+      "n_train": 300,
+      "n_validation": 80,
+      "degree": 3,
+      "family": "erdos-renyi",
+      "epochs_max": 120,
+      "batch_size": 32,
+      "learning_rate": 0.003,
+      "selection": "max validation balanced accuracy, then min validation loss",
+      "torch_version": "2.15.0",
+      "threshold": 0.5
+    }
+  },
+  {
+    "filename": "mlp-no-permutation-data-2000-seed-142.pt",
+    "architecture": {
+      "type": "MLP",
+      "n": 20,
+      "width": 256,
+      "hidden_layers": 1
+    },
+    "metadata": {
+      "data_seed": 2000,
+      "validation_seed": 2001,
+      "test_seed": 9000,
+      "seed": 142,
+      "selected_epoch": 3,
+      "augmentation": false,
+      "k": 2,
+      "n_train_nodes": 20,
+      "n_train": 300,
+      "n_validation": 80,
+      "degree": 3,
+      "family": "erdos-renyi",
+      "epochs_max": 120,
+      "batch_size": 32,
+      "learning_rate": 0.003,
+      "selection": "max validation balanced accuracy, then min validation loss",
+      "torch_version": "2.15.0",
+      "threshold": 0.5
+    }
+  },
+  {
+    "filename": "mlp-data-2000-seed-242.pt",
+    "architecture": {
+      "type": "MLP",
+      "n": 20,
+      "width": 256,
+      "hidden_layers": 1
+    },
+    "metadata": {
+      "data_seed": 2000,
+      "validation_seed": 2001,
+      "test_seed": 9000,
+      "seed": 242,
+      "selected_epoch": 84,
+      "augmentation": true,
+      "k": 2,
+      "n_train_nodes": 20,
+      "n_train": 300,
+      "n_validation": 80,
+      "degree": 3,
+      "family": "erdos-renyi",
+      "epochs_max": 120,
+      "batch_size": 32,
+      "learning_rate": 0.003,
+      "selection": "max validation balanced accuracy, then min validation loss",
+      "torch_version": "2.15.0",
+      "threshold": 0.5
+    }
+  },
+  {
+    "filename": "gnn-data-2000-seed-242.pt",
+    "architecture": {
+      "type": "GNN",
+      "hidden": 32,
+      "depth": 3
+    },
+    "metadata": {
+      "data_seed": 2000,
+      "validation_seed": 2001,
+      "test_seed": 9000,
+      "seed": 242,
+      "selected_epoch": 120,
+      "augmentation": true,
+      "k": 2,
+      "n_train_nodes": 20,
+      "n_train": 300,
+      "n_validation": 80,
+      "degree": 3,
+      "family": "erdos-renyi",
+      "epochs_max": 120,
+      "batch_size": 32,
+      "learning_rate": 0.003,
+      "selection": "max validation balanced accuracy, then min validation loss",
+      "torch_version": "2.15.0",
+      "threshold": 0.5
+    }
+  },
+  {
+    "filename": "mlp-no-permutation-data-2000-seed-242.pt",
+    "architecture": {
+      "type": "MLP",
+      "n": 20,
+      "width": 256,
+      "hidden_layers": 1
+    },
+    "metadata": {
+      "data_seed": 2000,
+      "validation_seed": 2001,
+      "test_seed": 9000,
+      "seed": 242,
+      "selected_epoch": 27,
+      "augmentation": false,
+      "k": 2,
+      "n_train_nodes": 20,
+      "n_train": 300,
+      "n_validation": 80,
+      "degree": 3,
+      "family": "erdos-renyi",
+      "epochs_max": 120,
+      "batch_size": 32,
+      "learning_rate": 0.003,
+      "selection": "max validation balanced accuracy, then min validation loss",
+      "torch_version": "2.15.0",
+      "threshold": 0.5
+    }
+  },
+  {
+    "filename": "mlp-data-3000-seed-42.pt",
+    "architecture": {
+      "type": "MLP",
+      "n": 20,
+      "width": 256,
+      "hidden_layers": 1
+    },
+    "metadata": {
+      "data_seed": 3000,
+      "validation_seed": 3001,
+      "test_seed": 13000,
+      "seed": 42,
+      "selected_epoch": 104,
+      "augmentation": true,
+      "k": 2,
+      "n_train_nodes": 20,
+      "n_train": 300,
+      "n_validation": 80,
+      "degree": 3,
+      "family": "erdos-renyi",
+      "epochs_max": 120,
+      "batch_size": 32,
+      "learning_rate": 0.003,
+      "selection": "max validation balanced accuracy, then min validation loss",
+      "torch_version": "2.15.0",
+      "threshold": 0.5
+    }
+  },
+  {
+    "filename": "gnn-data-3000-seed-42.pt",
+    "architecture": {
+      "type": "GNN",
+      "hidden": 32,
+      "depth": 3
+    },
+    "metadata": {
+      "data_seed": 3000,
+      "validation_seed": 3001,
+      "test_seed": 13000,
+      "seed": 42,
+      "selected_epoch": 120,
+      "augmentation": true,
+      "k": 2,
+      "n_train_nodes": 20,
+      "n_train": 300,
+      "n_validation": 80,
+      "degree": 3,
+      "family": "erdos-renyi",
+      "epochs_max": 120,
+      "batch_size": 32,
+      "learning_rate": 0.003,
+      "selection": "max validation balanced accuracy, then min validation loss",
+      "torch_version": "2.15.0",
+      "threshold": 0.5
+    }
+  },
+  {
+    "filename": "mlp-data-3000-seed-142.pt",
+    "architecture": {
+      "type": "MLP",
+      "n": 20,
+      "width": 256,
+      "hidden_layers": 1
+    },
+    "metadata": {
+      "data_seed": 3000,
+      "validation_seed": 3001,
+      "test_seed": 13000,
+      "seed": 142,
+      "selected_epoch": 112,
+      "augmentation": true,
+      "k": 2,
+      "n_train_nodes": 20,
+      "n_train": 300,
+      "n_validation": 80,
+      "degree": 3,
+      "family": "erdos-renyi",
+      "epochs_max": 120,
+      "batch_size": 32,
+      "learning_rate": 0.003,
+      "selection": "max validation balanced accuracy, then min validation loss",
+      "torch_version": "2.15.0",
+      "threshold": 0.5
+    }
+  },
+  {
+    "filename": "gnn-data-3000-seed-142.pt",
+    "architecture": {
+      "type": "GNN",
+      "hidden": 32,
+      "depth": 3
+    },
+    "metadata": {
+      "data_seed": 3000,
+      "validation_seed": 3001,
+      "test_seed": 13000,
+      "seed": 142,
+      "selected_epoch": 120,
+      "augmentation": true,
+      "k": 2,
+      "n_train_nodes": 20,
+      "n_train": 300,
+      "n_validation": 80,
+      "degree": 3,
+      "family": "erdos-renyi",
+      "epochs_max": 120,
+      "batch_size": 32,
+      "learning_rate": 0.003,
+      "selection": "max validation balanced accuracy, then min validation loss",
+      "torch_version": "2.15.0",
+      "threshold": 0.5
+    }
+  },
+  {
+    "filename": "mlp-data-3000-seed-242.pt",
+    "architecture": {
+      "type": "MLP",
+      "n": 20,
+      "width": 256,
+      "hidden_layers": 1
+    },
+    "metadata": {
+      "data_seed": 3000,
+      "validation_seed": 3001,
+      "test_seed": 13000,
+      "seed": 242,
+      "selected_epoch": 105,
+      "augmentation": true,
+      "k": 2,
+      "n_train_nodes": 20,
+      "n_train": 300,
+      "n_validation": 80,
+      "degree": 3,
+      "family": "erdos-renyi",
+      "epochs_max": 120,
+      "batch_size": 32,
+      "learning_rate": 0.003,
+      "selection": "max validation balanced accuracy, then min validation loss",
+      "torch_version": "2.15.0",
+      "threshold": 0.5
+    }
+  },
+  {
+    "filename": "gnn-data-3000-seed-242.pt",
+    "architecture": {
+      "type": "GNN",
+      "hidden": 32,
+      "depth": 3
+    },
+    "metadata": {
+      "data_seed": 3000,
+      "validation_seed": 3001,
+      "test_seed": 13000,
+      "seed": 242,
+      "selected_epoch": 120,
+      "augmentation": true,
+      "k": 2,
+      "n_train_nodes": 20,
+      "n_train": 300,
+      "n_validation": 80,
+      "degree": 3,
+      "family": "erdos-renyi",
+      "epochs_max": 120,
+      "batch_size": 32,
+      "learning_rate": 0.003,
+      "selection": "max validation balanced accuracy, then min validation loss",
+      "torch_version": "2.15.0",
+      "threshold": 0.5
+    }
+  },
+  {
+    "filename": "mlp-data-4000-seed-42.pt",
+    "architecture": {
+      "type": "MLP",
+      "n": 20,
+      "width": 256,
+      "hidden_layers": 1
+    },
+    "metadata": {
+      "data_seed": 4000,
+      "validation_seed": 4001,
+      "test_seed": 14000,
+      "seed": 42,
+      "selected_epoch": 62,
+      "augmentation": true,
+      "k": 2,
+      "n_train_nodes": 20,
+      "n_train": 300,
+      "n_validation": 80,
+      "degree": 3,
+      "family": "erdos-renyi",
+      "epochs_max": 120,
+      "batch_size": 32,
+      "learning_rate": 0.003,
+      "selection": "max validation balanced accuracy, then min validation loss",
+      "torch_version": "2.15.0",
+      "threshold": 0.5
+    }
+  },
+  {
+    "filename": "gnn-data-4000-seed-42.pt",
+    "architecture": {
+      "type": "GNN",
+      "hidden": 32,
+      "depth": 3
+    },
+    "metadata": {
+      "data_seed": 4000,
+      "validation_seed": 4001,
+      "test_seed": 14000,
+      "seed": 42,
+      "selected_epoch": 120,
+      "augmentation": true,
+      "k": 2,
+      "n_train_nodes": 20,
+      "n_train": 300,
+      "n_validation": 80,
+      "degree": 3,
+      "family": "erdos-renyi",
+      "epochs_max": 120,
+      "batch_size": 32,
+      "learning_rate": 0.003,
+      "selection": "max validation balanced accuracy, then min validation loss",
+      "torch_version": "2.15.0",
+      "threshold": 0.5
+    }
+  },
+  {
+    "filename": "mlp-data-4000-seed-142.pt",
+    "architecture": {
+      "type": "MLP",
+      "n": 20,
+      "width": 256,
+      "hidden_layers": 1
+    },
+    "metadata": {
+      "data_seed": 4000,
+      "validation_seed": 4001,
+      "test_seed": 14000,
+      "seed": 142,
+      "selected_epoch": 97,
+      "augmentation": true,
+      "k": 2,
+      "n_train_nodes": 20,
+      "n_train": 300,
+      "n_validation": 80,
+      "degree": 3,
+      "family": "erdos-renyi",
+      "epochs_max": 120,
+      "batch_size": 32,
+      "learning_rate": 0.003,
+      "selection": "max validation balanced accuracy, then min validation loss",
+      "torch_version": "2.15.0",
+      "threshold": 0.5
+    }
+  },
+  {
+    "filename": "gnn-data-4000-seed-142.pt",
+    "architecture": {
+      "type": "GNN",
+      "hidden": 32,
+      "depth": 3
+    },
+    "metadata": {
+      "data_seed": 4000,
+      "validation_seed": 4001,
+      "test_seed": 14000,
+      "seed": 142,
+      "selected_epoch": 120,
+      "augmentation": true,
+      "k": 2,
+      "n_train_nodes": 20,
+      "n_train": 300,
+      "n_validation": 80,
+      "degree": 3,
+      "family": "erdos-renyi",
+      "epochs_max": 120,
+      "batch_size": 32,
+      "learning_rate": 0.003,
+      "selection": "max validation balanced accuracy, then min validation loss",
+      "torch_version": "2.15.0",
+      "threshold": 0.5
+    }
+  },
+  {
+    "filename": "mlp-data-4000-seed-242.pt",
+    "architecture": {
+      "type": "MLP",
+      "n": 20,
+      "width": 256,
+      "hidden_layers": 1
+    },
+    "metadata": {
+      "data_seed": 4000,
+      "validation_seed": 4001,
+      "test_seed": 14000,
+      "seed": 242,
+      "selected_epoch": 77,
+      "augmentation": true,
+      "k": 2,
+      "n_train_nodes": 20,
+      "n_train": 300,
+      "n_validation": 80,
+      "degree": 3,
+      "family": "erdos-renyi",
+      "epochs_max": 120,
+      "batch_size": 32,
+      "learning_rate": 0.003,
+      "selection": "max validation balanced accuracy, then min validation loss",
+      "torch_version": "2.15.0",
+      "threshold": 0.5
+    }
+  },
+  {
+    "filename": "gnn-data-4000-seed-242.pt",
+    "architecture": {
+      "type": "GNN",
+      "hidden": 32,
+      "depth": 3
+    },
+    "metadata": {
+      "data_seed": 4000,
+      "validation_seed": 4001,
+      "test_seed": 14000,
+      "seed": 242,
+      "selected_epoch": 120,
+      "augmentation": true,
+      "k": 2,
+      "n_train_nodes": 20,
+      "n_train": 300,
+      "n_validation": 80,
+      "degree": 3,
+      "family": "erdos-renyi",
+      "epochs_max": 120,
+      "batch_size": 32,
+      "learning_rate": 0.003,
+      "selection": "max validation balanced accuracy, then min validation loss",
+      "torch_version": "2.15.0",
+      "threshold": 0.5
+    }
+  },
+  {
+    "filename": "mlp-data-5000-seed-42.pt",
+    "architecture": {
+      "type": "MLP",
+      "n": 20,
+      "width": 256,
+      "hidden_layers": 1
+    },
+    "metadata": {
+      "data_seed": 5000,
+      "validation_seed": 5001,
+      "test_seed": 15000,
+      "seed": 42,
+      "selected_epoch": 92,
+      "augmentation": true,
+      "k": 2,
+      "n_train_nodes": 20,
+      "n_train": 300,
+      "n_validation": 80,
+      "degree": 3,
+      "family": "erdos-renyi",
+      "epochs_max": 120,
+      "batch_size": 32,
+      "learning_rate": 0.003,
+      "selection": "max validation balanced accuracy, then min validation loss",
+      "torch_version": "2.15.0",
+      "threshold": 0.5
+    }
+  },
+  {
+    "filename": "gnn-data-5000-seed-42.pt",
+    "architecture": {
+      "type": "GNN",
+      "hidden": 32,
+      "depth": 3
+    },
+    "metadata": {
+      "data_seed": 5000,
+      "validation_seed": 5001,
+      "test_seed": 15000,
+      "seed": 42,
+      "selected_epoch": 120,
+      "augmentation": true,
+      "k": 2,
+      "n_train_nodes": 20,
+      "n_train": 300,
+      "n_validation": 80,
+      "degree": 3,
+      "family": "erdos-renyi",
+      "epochs_max": 120,
+      "batch_size": 32,
+      "learning_rate": 0.003,
+      "selection": "max validation balanced accuracy, then min validation loss",
+      "torch_version": "2.15.0",
+      "threshold": 0.5
+    }
+  },
+  {
+    "filename": "mlp-data-5000-seed-142.pt",
+    "architecture": {
+      "type": "MLP",
+      "n": 20,
+      "width": 256,
+      "hidden_layers": 1
+    },
+    "metadata": {
+      "data_seed": 5000,
+      "validation_seed": 5001,
+      "test_seed": 15000,
+      "seed": 142,
+      "selected_epoch": 90,
+      "augmentation": true,
+      "k": 2,
+      "n_train_nodes": 20,
+      "n_train": 300,
+      "n_validation": 80,
+      "degree": 3,
+      "family": "erdos-renyi",
+      "epochs_max": 120,
+      "batch_size": 32,
+      "learning_rate": 0.003,
+      "selection": "max validation balanced accuracy, then min validation loss",
+      "torch_version": "2.15.0",
+      "threshold": 0.5
+    }
+  },
+  {
+    "filename": "gnn-data-5000-seed-142.pt",
+    "architecture": {
+      "type": "GNN",
+      "hidden": 32,
+      "depth": 3
+    },
+    "metadata": {
+      "data_seed": 5000,
+      "validation_seed": 5001,
+      "test_seed": 15000,
+      "seed": 142,
+      "selected_epoch": 120,
+      "augmentation": true,
+      "k": 2,
+      "n_train_nodes": 20,
+      "n_train": 300,
+      "n_validation": 80,
+      "degree": 3,
+      "family": "erdos-renyi",
+      "epochs_max": 120,
+      "batch_size": 32,
+      "learning_rate": 0.003,
+      "selection": "max validation balanced accuracy, then min validation loss",
+      "torch_version": "2.15.0",
+      "threshold": 0.5
+    }
+  },
+  {
+    "filename": "mlp-data-5000-seed-242.pt",
+    "architecture": {
+      "type": "MLP",
+      "n": 20,
+      "width": 256,
+      "hidden_layers": 1
+    },
+    "metadata": {
+      "data_seed": 5000,
+      "validation_seed": 5001,
+      "test_seed": 15000,
+      "seed": 242,
+      "selected_epoch": 110,
+      "augmentation": true,
+      "k": 2,
+      "n_train_nodes": 20,
+      "n_train": 300,
+      "n_validation": 80,
+      "degree": 3,
+      "family": "erdos-renyi",
+      "epochs_max": 120,
+      "batch_size": 32,
+      "learning_rate": 0.003,
+      "selection": "max validation balanced accuracy, then min validation loss",
+      "torch_version": "2.15.0",
+      "threshold": 0.5
+    }
+  },
+  {
+    "filename": "gnn-data-5000-seed-242.pt",
+    "architecture": {
+      "type": "GNN",
+      "hidden": 32,
+      "depth": 3
+    },
+    "metadata": {
+      "data_seed": 5000,
+      "validation_seed": 5001,
+      "test_seed": 15000,
+      "seed": 242,
+      "selected_epoch": 120,
+      "augmentation": true,
+      "k": 2,
+      "n_train_nodes": 20,
+      "n_train": 300,
+      "n_validation": 80,
+      "degree": 3,
+      "family": "erdos-renyi",
+      "epochs_max": 120,
+      "batch_size": 32,
+      "learning_rate": 0.003,
+      "selection": "max validation balanced accuracy, then min validation loss",
+      "torch_version": "2.15.0",
+      "threshold": 0.5
+    }
+  }
+]
