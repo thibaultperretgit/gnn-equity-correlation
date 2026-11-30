@@ -9,4 +9,3 @@
 ## Financial application
 
 - **Jack Fanshawe, Rumi Masih and Alexander Cameron.** *Forecasting Equity Correlations with Hybrid Transformer Graph Neural Network.* arXiv preprint, 2026. A temporal and relational model for forecasting stock return correlations relative to a historical baseline. [arXiv](https://arxiv.org/abs/2601.04602) · [PDF](https://arxiv.org/pdf/2601.04602)
-
