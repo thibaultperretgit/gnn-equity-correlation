@@ -1,0 +1,18 @@
+% !TEX root = ../main.tex
+\begin{center}
+\begin{tikzpicture}[vertex/.style={circle,draw=ink,minimum size=6mm,
+                                  inner sep=0pt,font=\small}]
+  \foreach \offset/\round/\values in {0/0/{1,0,0,0},4.75/1/{1,1,0,0},9.5/2/{2,2,1,0}}{
+    \begin{scope}[xshift=\offset cm]
+      \node at (1.35,0.62) {\small Round \(\round\)};
+      \draw[thick,black!65] (0,0)--(2.7,0);
+      \foreach \val [count=\i from 0] in \values {
+        \ifnum\val>0 \def\shade{ink!20}\else\def\shade{white}\fi
+        \node[vertex,fill=\shade] at (0.9*\i,0) {\(\val\)};}
+    \end{scope}}
+\end{tikzpicture}
+\captionof{figure}{On a four-vertex path, the left endpoint carries the mark.
+Each circle shows its current count \(z_t(v)\). After two rounds, exactly
+the first three vertices have positive counts.}
+\label{fig:marked-path}
+\end{center}

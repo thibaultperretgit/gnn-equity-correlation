@@ -1,0 +1,206 @@
+% !TEX root = ../main.tex
+\section{What does one vertex learn from its neighbours?}
+\label{sec:bound}
+Let \(G=(V,E)\) be a finite, simple, undirected graph, \(N(v)\) the set of
+vertices adjacent to \(v\), and \(c_0(v)\) its starting colour. In
+one-dimensional Weisfeiler--Leman refinement (1-WL), each vertex combines
+its own colour with a list of its neighbours' colours. Order does not matter,
+but repeated colours count. Writing this multiset as \(\ms{\cdot}\) gives
+\begin{equation}
+ c_{t+1}(v)=\Enc_t\bigl(c_t(v),\,\ms{c_t(u)\mid u\in N(v)}\bigr).
+ \label{eq:1wl}
+\end{equation}
+The same encoding rule is used in both graphs. Two vertices get the same new
+colour exactly when their inputs match (Figure~\ref{fig:one-round}).
+An isomorphism matches vertices and their neighbours one to one while
+preserving edges and starting colours. It therefore preserves the number of
+vertices of each colour at every round. A difference in these counts (the
+colour histogram) proves that the graphs are non-isomorphic.
+
+\input{figures/one-round}
+
+\textbf{Proposition 1 (the 1-WL upper bound).}
+Let \(h_t(v)\) be the vector stored at vertex \(v\) after \(t\) layers.
+Suppose \(h_0(v)=f(c_0(v))\) and every vertex uses the same update rule,
+\begin{equation}
+ h_{t+1}(v)=F_t\bigl(h_t(v),\,\ms{h_t(u)\mid u\in N(v)}\bigr).
+ \label{eq:mp}
+\end{equation}
+Equal round-\(t\) colours imply equal vectors, even across graphs. Equal
+histograms then imply equal outputs for any shared function of the multiset
+of vertex vectors (the graph readout) \cite[Lemma~2]{xu}
+\cite[Theorem~1]{morris}.
+
+\emph{Proof.} We show that one function \(f_t\) maps colours to vectors in
+both graphs, so \(h_t(v)=f_t(c_t(v))\) at every vertex. At \(t=0\),
+take \(f_0=f\). Assume \(f_t\) exists. A colour at round \(t+1\) uniquely
+determines its signature \((a,M)\) in \eqref{eq:1wl}. Define
+\[
+ f_{t+1}\bigl(\Enc_t(a,M)\bigr)
+   = F_t\bigl(f_t(a),\,\ms{f_t(b)\mid b\in M}\bigr).
+\]
+Each colour in \(M\) contributes its vector as many times as it occurs.
+The right-hand side is precisely the network update at any vertex with
+signature \((a,M)\). This proves the induction. Equal colour counts now give
+the same vectors with the same counts, so the two readouts agree. \qedmark
+
+This upper bound holds for any weights and any number of layers. To match
+1-WL, it is enough that the input map, each update and the readout are
+injective on the inputs they receive. Then different inputs give different
+outputs at each step, so a difference found by 1-WL survives in the final
+graph vector \cite[Theorem~3]{xu}.
+
+\clearpage
+\section{One common neighbour separates two six-vertex graphs}
+\label{sec:prism}
+The triangular prism \(P\) has triangles \(ABC\) and \(A'B'C'\) joined by
+the three edges \(AA',BB',CC'\). The complete bipartite graph \(K_{3,3}\)
+joins every unprimed vertex to every primed vertex. Both have six vertices,
+nine edges and degree three at every vertex.
+
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=1.6cm,
+  vertex/.style={circle,draw=ink,inner sep=0pt,minimum size=6mm,
+                 font=\small},edge/.style={draw=black!65,thick}]
+  \foreach \shift/\kind in {0/0,6/1}{
+    \begin{scope}[xshift=\shift cm]
+      \foreach \v/\x/\y in {A/0/1.35,B/-0.7/0.67,C/0/0,
+                             Ap/2.5/1.35,Bp/3.2/0.67,Cp/2.5/0}{
+        \coordinate (\v) at (\x,\y);}
+      \ifnum\kind=0
+        \draw[edge] (A)--(B)--(C)--cycle (Ap)--(Bp)--(Cp)--cycle
+                    (A)--(Ap) (B)--(Bp) (C)--(Cp);
+        \draw[ink,line width=1.6pt] (A)--(B);
+      \else
+        \foreach \u in {A,B,C}{\foreach \v in {Ap,Bp,Cp}{\draw[edge] (\u)--(\v);}}
+        \draw[ink,line width=1.6pt] (A)--(Bp);
+      \fi
+      \foreach \v/\name/\shade in {A/A/red,B/B/green,C/C/blue,
+                                  Ap/A'/red,Bp/B'/green,Cp/C'/blue}{
+        \node[vertex,fill=\shade!16] at (\v) {\(\name\)};}
+      \ifnum\kind=0 \node at (1.25,-0.5) {\small Triangular prism};
+      \else \node at (1.25,-0.5) {\small \(K_{3,3}\)};\fi
+    \end{scope}}
+\end{tikzpicture}
+\captionof{figure}{Compare the two bold edges. In the prism, \(A\) and \(B\)
+share a neighbour, \(C\). In \(K_{3,3}\), \(A\) and \(B'\) have no common
+neighbour. In both drawings each red vertex has one red, one green and one
+blue neighbour.}
+\end{center}
+
+\textbf{Proposition 2.} The two graphs are non-isomorphic, yet 1-WL gives
+identical histograms at every round, both with uniform labels and with the
+repeated colouring \(AA'\) red, \(BB'\) green and \(CC'\) blue.
+
+\emph{Proof.} The prism contains a triangle. Every walk in a bipartite
+graph alternates parts, so a walk of length three cannot return to its
+starting vertex. This rules out an isomorphism. For uniform labels, if every
+vertex has colour \(a_t\), every signature is \((a_t,\ms{a_t,a_t,a_t})\).
+This proves equality at all rounds by induction. For the repeated colouring,
+suppose the three initial classes currently have colours \(r_t,g_t,b_t\)
+in both graphs. A prism vertex sees the other two colours on its
+triangle and its own on the edge to the other triangle. A bipartite vertex sees all three
+colours in the opposite part. Every vertex therefore receives
+\(\ms{r_t,g_t,b_t}\). Its new colour depends only on its old class.
+Induction preserves the same three classes of size two in each graph.
+Proposition~1 gives equal graph embeddings at every depth. \qedmark
+
+\textbf{Passing messages between ordered pairs.}
+The pair version we use, called 2-FWL, stores a colour \(q_t(u,v)\) for
+each ordered pair of vertices \cite[Sec.~3.2]{maron}. Its starting colour
+records the two vertex colours and a type, \(D\) if \(u=v\),
+\(E\) if there is an edge, and \(F\) otherwise. Both graphs use the same
+one-to-one encoding rule,
+\begin{equation}
+ q_{t+1}(u,v)=\Enc_t\!\left(q_t(u,v),\,
+       \ms{\big(q_t(u,w),q_t(w,v)\big)\mid w\in V}\right).
+ \label{eq:2fwl}
+\end{equation}
+Start all vertices with one colour. A message \((E,E)\) means that \(w\)
+is a neighbour of \emph{both} \(u\) and \(v\). Counting these messages gives
+\(\lvert N(u)\cap N(v)\rvert\). Each of the six triangle edges in the prism
+has one such neighbour. The three edges between triangles and all nine edges of
+\(K_{3,3}\) have zero. Counting both directions gives twelve ordered pairs
+of adjacent prism vertices whose round-one colour cannot occur in \(K_{3,3}\).
+An edge there has no \((E,E)\) message, and every other pair starts with a
+different type. The pair histograms therefore differ. This also proves
+separation with RGB labels. Dropping the endpoint colours from every entry
+of an RGB signature recovers its uniform-label signature. Equal RGB
+histograms would therefore give equal uniform-label histograms.
+
+To see why the common index matters, fix a pair under uniform labels. The
+list of types from \(u\) to all \(w\) contains one \(D\), three \(E\)'s and
+two \(F\)'s in either graph. The list from all \(w\) to \(v\) has the same
+counts. Knowing just those two histograms leaves open how often an \(E\)
+in the first list occurs at the same vertex as an \(E\) in the second.
+Equation~\eqref{eq:2fwl} records exactly this coincidence.
+
+{\small Notebooks 01 and 04 check these updates and repeat the comparison
+after renumbering the vertices.}
+
+\clearpage
+\section{Two graphs that pair refinement cannot tell apart}
+\label{sec:rook}
+Both graphs use the same \(4\times4\) board, with coordinates in
+\((\mathbb Z/4\mathbb Z)^2\). All vertices start with the same colour.
+
+In the \textbf{rook graph} \(R\), two distinct squares share an edge if they
+lie in one row or column. Each has six neighbours. For a pair in one row
+or column, the other two squares on that line are their common neighbours.
+For any other pair, the common neighbours are the other corners of its rectangle.
+
+\begin{minipage}[c]{0.70\linewidth}
+In the \textbf{Shrikhande graph} \(S\), write \(a=(1,0)\), \(b=(0,1)\), \(d=a+b\)
+and \(L=\{\pm a,\pm b,\pm d\}\). Vertices \(u,v\) are adjacent when
+\(v-u\in L\). Shifting by \(-u\) shows that the common-neighbour count is
+\(m(z)=|L\cap(z+L)|\), where \(z=v-u\). The matrix gives the count for
+each \(z=(i,j)\), with \(i,j=0,1,2,3\) in order.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.28\linewidth}
+\centering
+\(\displaystyle
+ \begin{pmatrix}6&2&2&2\\2&2&2&2\\2&2&2&2\\2&2&2&2\end{pmatrix}\)
+\end{minipage}
+For example, \(0\) and \(a\) share \(d,-b\), while \(0\) and \(2a\) share
+\(a,-a\). Both graphs have 16 vertices, six neighbours per vertex and two common
+neighbours per distinct pair. These are the strongly regular parameters \((16,6,2,2)\).
+
+\textbf{Proposition 3.} \(R\) and \(S\) are non-isomorphic, and 2-FWL with
+uniform vertex labels gives equal pair histograms at every round.
+
+\input{figures/six-neighbours}
+
+\emph{Why the graphs differ.} In \(R\), all four squares in a row are joined
+to one another (a four-clique). In \(S\), the differences between consecutive
+vertices of \(a,d,b,-a,-d,-b,a\) all lie in \(L\). This gives the six edges
+of the cycle in Figure~\ref{fig:six-neighbours}. Each vertex on the cycle
+shares exactly two neighbours with \(0\), so the cycle has no extra edges.
+A four-clique through \(0\) would require a triangle among the six. Shifting
+any vertex to \(0\) preserves edges, so no four-clique exists anywhere in
+\(S\). An isomorphism would preserve a four-clique. \qedmark
+
+\emph{Why 2-FWL gives the same answer.} Each pair starts with its type
+\(D,E,F\). For fixed \((u,v)\), the table counts vertices \(w\) by the types
+of \((u,w)\) and \((w,v)\) in either graph.
+\begin{center}
+\begin{tabular}{c@{\qquad}rrrrrrrrr}
+\toprule
+Type of \((u,v)\) & \(DD\)&\(DE\)&\(ED\)&\(DF\)&\(FD\)&\(EE\)&\(EF\)&\(FE\)&\(FF\)\\
+\midrule
+\(D\)&1&0&0&0&0&6&0&0&9\\
+\(E\)&0&1&1&0&0&2&3&3&6\\
+\(F\)&0&0&0&1&1&2&4&4&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+For \(E\), the two endpoints account for \(DE,ED\). Of the six neighbours
+of \(u\), one is \(v\), two are common, and the other three give \(EF\).
+Reversing the endpoints gives three \(FE\), leaving six vertices for \(FF\).
+For \(F\), neither endpoint is a neighbour of the other, leaving \(6-2=4\)
+neighbours unique to each side. For \(D\), classify \(w\) as the
+vertex itself, a neighbour, or one of the nine remaining vertices.
+Suppose each type has a fixed colour shared by both graphs. Replacing the
+letters in its row by their colours gives the same list of messages in both
+graphs. The next colour therefore still depends only on the type. This
+proves the claim by induction since both graphs have 16 diagonal pairs,
+96 ordered edges and 144 ordered non-edges. \qedmark

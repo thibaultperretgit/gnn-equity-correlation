@@ -1,0 +1,31 @@
+% !TEX root = ../main.tex
+\begin{center}
+\begin{tikzpicture}[vertex/.style={circle,draw=ink,fill=white,inner sep=0pt,
+                     minimum size=6.5mm,font=\small},edge/.style={thick,draw=ink}]
+  \foreach \offset/\kind in {0/0,5.8/1}{
+    \begin{scope}[xshift=\offset cm]
+      \ifnum\kind=0
+        \foreach \x/\tag in {-1/r,1/c}{
+          \coordinate (\tag1) at (\x,0.72);
+          \coordinate (\tag2) at (\x-0.58,-0.36);
+          \coordinate (\tag3) at (\x+0.58,-0.36);
+          \draw[edge] (\tag1)--(\tag2)--(\tag3)--cycle;
+          \foreach \i in {1,2,3}{\node[vertex] at (\tag\i) {\(\tag_{\i}\)};}
+        }
+        \node at (0,-1.32) {\small Rook graph};
+      \else
+        \foreach \i/\angle in {1/180,2/120,3/60,4/0,5/-60,6/-120}{
+          \coordinate (s\i) at ({1.5*cos(\angle)},{0.92*sin(\angle)});}
+        \draw[edge] (s1)--(s2)--(s3)--(s4)--(s5)--(s6)--cycle;
+        \foreach \i/\labeltext in {1/a,2/d,3/b,4/-a,5/-d,6/-b}{
+          \node[vertex] at (s\i) {\(\labeltext\)};}
+        \node at (0,-1.32) {\small Shrikhande graph};
+      \fi
+    \end{scope}}
+\end{tikzpicture}
+\captionof{figure}{Edges among the six neighbours of \(0\), with \(0\) itself
+omitted. On the left, its three row neighbours (\(r_i\)) form one triangle
+and its three column neighbours (\(c_i\)) form another. On the right, the
+six neighbours form a cycle.}
+\label{fig:six-neighbours}
+\end{center}

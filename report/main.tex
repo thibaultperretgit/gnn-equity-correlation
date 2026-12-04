@@ -1,0 +1,38 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=20mm,bottom=20mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tikz}
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{205369}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={The expressive limits of graph message passing}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\bibsep}{3pt}
+\renewcommand{\bibfont}{\small}
+\renewcommand{\bibsection}{\par\medskip{\large\bfseries References\par}}
+\raggedbottom
+\newcommand{\ms}[1]{\left\{\!\!\left\{#1\right\}\!\!\right\}}
+\newcommand{\Enc}{\operatorname{enc}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\qedmark}{\unskip\nobreak\hfill\(\square\)}
+
+\begin{document}
+{\LARGE\bfseries The expressive limits of graph message passing\par}
+{\large What a network can learn from vertices and pairs\par}
+\vspace{4pt}
+\textbf{Abstract.}
+Can a graph neural network tell whether two neighbours of a vertex are
+connected? We show why standard message passing can miss a triangle even
+after many layers. Tracking pairs of vertices detects the triangle in our
+first example, but still misses a group of four fully connected vertices
+in the second. In a learning experiment, two rounds of vertex messages
+suffice to find every vertex within two edges of a mark.
+
+\input{sections/expressivity}
+\input{sections/node-classification}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

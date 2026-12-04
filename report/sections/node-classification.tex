@@ -1,0 +1,58 @@
+% !TEX root = ../main.tex
+\clearpage
+\section{Can a vertex learn how close it is to a mark?}
+\label{sec:benchmark}
+Mark one vertex \(s\). A vertex is positive if it is within two edges of
+\(s\), and negative otherwise.
+
+\input{figures/marked-path}
+
+\textbf{Why two rounds suffice.}
+Start with \(z_0(s)=1\) and zero elsewhere. Each vertex adds its neighbours'
+counts to its own, so \(z_{t+1}=(I+A)z_t\) for adjacency matrix \(A\).
+We claim \(z_t(v)>0\) exactly when \(\operatorname{dist}(s,v)\le t\).
+This holds at \(t=0\). All terms are nonnegative, so \(z_{t+1}(v)>0\) exactly
+when \(v\) or a neighbour had a positive count. By induction, this gives a path
+of at most \(t+1\) edges to \(v\). Conversely, a shortest such path already
+has length at most \(t\), or its last edge starts at a neighbour reached within
+\(t\) steps. Two rounds and a threshold of \(1/2\) thus give the exact labels.
+Unit weights implement the sums, ReLU keeps them positive or zero, and a
+third layer can copy them on any graph size.
+
+\textbf{Experimental design.}
+Each split has 300 training, 80 validation and 200 test graphs with 20 vertices,
+edge probability \(3/19\) (independent edges) and a uniformly chosen mark.
+Both models see \(A\), a constant feature and the mark. Training shuffles vertex
+order in inputs and labels together. The multilayer perceptron (MLP) reads one long input vector.
+Validation selected one width-256 hidden layer from six candidates. The GNN
+uses three width-32 layers, each applying a linear map with bias and ReLU to
+the vertex vector and neighbour sum. Runs used Adam at \(0.003\), batches of
+32 and up to 120 epochs. We kept the epoch with the highest validation balanced
+accuracy, using the lowest loss to break ties.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+ & Parameters & Split 3000 & Split 4000 & Split 5000\\
+\midrule
+Flattened MLP & 118,036 & 67.04 & 67.57 & 66.34\\
+Message-passing GNN & 4,353 & 100.00 & 100.00 & 100.00\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Test balanced accuracy (\%) by data seed, averaged over
+initializations 42, 142 and 242. Each run averages the positive and negative
+class accuracies across pooled test vertices.}
+\label{tab:benchmark}
+\end{center}
+
+All nine GNN runs classified every test vertex correctly. The three GNNs
+from the original split also scored 100\% balanced accuracy on sampled
+Erd\H{o}s--R\'enyi graphs and trees of sizes 10, 40 and 80 with the same weights.
+
+\textbf{Next question for equity correlations.}
+Would a vector for each pair of assets improve on combining two asset vectors
+in either order? Both models could use past returns and economic links to
+predict next-window correlations and be compared with the previous window's correlations.
+
+{\small Notebooks 02--03 implement the task. Results are in
+\path{results/generalization/} (\path{partition_repetitions.csv} and \path{transfer.csv}).}

@@ -1,0 +1,16 @@
+% !TEX root = ../main.tex
+\begin{center}
+\begin{tikzpicture}[vertex/.style={circle,draw=ink,minimum size=6mm,inner sep=0pt},
+                    edge/.style={thick,draw=black!65}]
+  \foreach \offset/\extra in {0/0,3.8/1}{
+    \begin{scope}[xshift=\offset cm]
+      \draw[edge] (-0.75,0)--(0,0.82)--(0.75,0);
+      \ifnum\extra=1 \draw[edge] (-0.75,0)--(0.75,0);\fi
+      \node[vertex,fill=red!16] at (0,0.82) {\(v\)};
+      \foreach \x in {-0.75,0.75}{\node[vertex,fill=blue!16] at (\x,0) {\(b\)};}
+    \end{scope}}
+\end{tikzpicture}
+\captionof{figure}{At \(v\), both first-round inputs are (red, two blue neighbours).
+The edge between the blue vertices changes their own first-round inputs.}
+\label{fig:one-round}
+\end{center}
