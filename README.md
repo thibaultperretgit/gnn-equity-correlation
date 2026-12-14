@@ -10,7 +10,7 @@ The study combines theoretical analysis and numerical experiments, examining the
 
 - Understand the mathematical foundations of message passing.
 - Investigate the expressive limits of GNNs through the Weisfeiler–Leman hierarchy.
-- Compare MLPs and GNNs on synthetic node classification tasks.
+- Compare MLPs and GNNs on synthetic node and graph classification tasks.
 - Evaluate generalization across different graph sizes and structures.
 - Investigate whether economic relationships can improve equity correlation forecasts.
 
@@ -22,6 +22,7 @@ The study combines theoretical analysis and numerical experiments, examining the
 | [02 – Synthetic node classification](02_synthetic-node-classification.ipynb) | Comparison of MLPs and GNNs on synthetic graphs. |
 | [03 – Generalization tests](03_generalization-tests.ipynb) | Model selection, permutation tests and generalization across graph sizes. |
 | [04 – WL expressivity](04_wl-expressivity.ipynb) | Comparison of 1-WL and 2-FWL through counterexamples. |
+| [05 – Triangle classification](05_triangle-classification.ipynb) | Supervised graph classification on random 3-regular graphs and an empirical test of the 1-WL limit. |
 
 ## Key Findings
 
@@ -29,6 +30,8 @@ The study combines theoretical analysis and numerical experiments, examining the
 - On a synthetic task of identifying vertices within two edges of a marked vertex, the GNN achieves 100% balanced accuracy, compared with approximately 67% for the MLP, across three test splits and three initializations per split.
 - The GNN trained on 20-vertex graphs achieves 100% balanced accuracy on the tested random graphs, trees, paths and cycles, with sizes ranging from 10 to 160 vertices and using the same trained weights.
 - Pair-based refinement (2-FWL) distinguishes the triangular prism from K₃,₃, while the rook and Shrikhande graphs illustrate its own expressive limits.
+- On 200 balanced test graphs with 20 vertices and degree 3, trained GNNs with one, three and six layers all achieve 50% accuracy in triangle detection. The MLP achieves 49.3% on average, while an exact rule based on one round of 2-FWL achieves 100%.
+- On two fixed graphs of opposite classes, the MLP fits both labels while the GNN remains at 50%, illustrating the GNN's expressivity limit even on its training data.
 
 ## Financial Application
 
